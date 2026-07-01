@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papan Pemuka Kepimpinan, Latihan & Kecerdasan Bakat Berpusat ILD UiTM</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        uitm: {
+                            purple: '#4A154B', /* Deep Purple Rasmi UiTM */
+                            navy: '#0F2042',   /* Navy Blue Rasmi UiTM */
+                            gold: '#D4AF37',   /* Gold Premium */
+                            goldLight: '#FBF7E7',
+                            purpleLight: '#F3E8EE',
+                            grayClean: '#F8FAFC',
+                            accentRed: '#EF4444',
+                            accentEmerald: '#10B981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        .card-shadow { box-shadow: 0 10px 30px -5px rgba(15, 32, 66, 0.03), 0 4px 12px -2px rgba(15, 32, 66, 0.02); }
+        .nine-box-cell { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nine-box-cell:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -5px rgba(74, 21, 75, 0.15); }
+    </style>
+</head>
+<body class="bg-uitm-grayClean text-slate-800 font-sans min-h-screen flex flex-col md:flex-row">
+
+    <!-- SIDEBAR UTAMA -->
+    <aside class="w-full md:w-80 bg-uitm-navy text-white flex flex-col shrink-0 border-r border-slate-800 z-30 shadow-2xl">
+        <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- Logo UiTM Header dengan Perlindungan Ralat -->
+                <div class="h-10 w-10 bg-white rounded-xl flex items-center justify-center p-1.5 border border-yellow-200 shadow-lg">
+                    <img id="header-logo" src="logo uitm.png" alt="UiTM" class="w-full h-full object-contain" onerror="handleLogoError('header-logo', 'header-logo-fallback')">
+                    <svg id="header-logo-fallback" viewBox="0 0 100 100" class="w-full h-full text-purple-950 hidden">
+                        <path d="M50 15 L85 45 L85 85 L15 85 L15 45 Z" fill="#4c1d95" />
+                        <path d="M50 20 L78 45 L78 78 L22 78 L22 45 Z" fill="#eab308" />
+                        <text x="50" y="62" textAnchor="middle" fill="#ffffff" fontWeight="bold" fontSize="18">UiTM</text>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xs tracking-wider text-white uppercase">ILD INTELLIGENCE</h1>
+                    <p class="text-[9px] text-uitm-gold font-bold tracking-widest uppercase">Kecerdasan Bakat Berpusat</p>
+                </div>
+            </div>
+            <!-- Menu Mudah Alih Toggle -->
+            <button id="mobileMenuBtn" class="md:hidden text-white hover:text-uitm-gold focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Profil Ringkas Pentadbir -->
+        <div class="p-5 bg-slate-900/50 border-b border-slate-800 flex items-center space-x-4">
+            <div class="relative">
+                <div class="h-11 w-11 rounded-xl bg-uitm-purple border border-uitm-gold flex items-center justify-center font-bold text-white text-md">
+                    AZ
+                </div>
+                <div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-uitm-navy"></div>
+            </div>
+            <div>
+                <h2 class="text-xs font-bold text-white">Prof. Dr. Ahmad Zaki</h2>
+                <p class="text-[10px] text-slate-400">Pengurusan Atasan UiTM</p>
+                <div class="mt-1 px-2 py-0.5 bg-uitm-purple text-[8px] text-uitm-gold rounded-md inline-block font-black uppercase tracking-wider">
+                    PENTADBIR SISTEM
+                </div>
+            </div>
+        </div>
+
+        <!-- Senarai Navigasi Modul -->
+        <nav id="sidebarNav" class="flex-1 p-4 space-y-1 hidden md:block overflow-y-auto">
+            <p class="px-3 text-[9px] font-bold tracking-widest text-slate-400 uppercase mb-3">MENU EKSEKUTIF</p>
+            
+            <button onclick="switchTab('tab-overview')" id="btn-tab-overview" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-semibold transition bg-uitm-purple text-white border-l-4 border-uitm-gold">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 text-uitm-gold"></i>
+                <span class="text-left">1. Gambaran Eksekutif</span>
+            </button>
+
+            <button onclick="switchTab('tab-m1')" id="btn-tab-m1" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-medium transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="line-chart" class="w-4 h-4"></i>
+                <span class="text-left">2. Operasi & Kewangan</span>
+            </button>
+
+            <button onclick="switchTab('tab-m2')" id="btn-tab-m2" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-medium transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                <span class="text-left">3. Liputan Latihan (M2)</span>
+            </button>
+
+            <button onclick="switchTab('tab-m3')" id="btn-tab-m3" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-medium transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="git-merge" class="w-4 h-4"></i>
+                <span class="text-left">4. Peta Jalan Bakat (M3)</span>
+            </button>
+
+            <button onclick="switchTab('tab-m4')" id="btn-tab-m4" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-medium transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span class="text-left">5. Pelan Penggantian (M4)</span>
+            </button>
+
+            <button onclick="switchTab('tab-m5')" id="btn-tab-m5" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-medium transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                <span class="text-left">6. Kriteria Kajian & Risiko</span>
+            </button>
+        </nav>
+
+        <div class="p-5 border-t border-slate-800 text-center bg-slate-950/30 shrink-0">
+            <span class="text-[9px] text-rose-400 font-extrabold block mb-1 uppercase tracking-widest">⚠️ MAKLUMAT SULIT</span>
+            <p class="text-[10px] text-slate-400">Tertakluk di bawah Akta Rahsia Rasmi</p>
+        </div>
+    </aside>
+
+    <!-- KAWASAN KANDUNGAN UTAMA -->
+    <main class="flex-grow flex flex-col min-w-0 overflow-y-auto">
+        <!-- Kepala Header Papan Pemuka -->
+        <header class="bg-white border-b border-slate-200 h-16 shrink-0 flex items-center justify-between px-6 md:px-8 shadow-sm">
+            <div class="flex items-center space-x-3">
+                <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">Halaman Utama</span>
+                <span class="text-slate-300">/</span>
+                <h3 id="currentBreadcrumb" class="text-xs font-black text-uitm-navy uppercase tracking-wider">Gambaran Keseluruhan Eksekutif</h3>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="text-xs text-slate-500 font-semibold bg-slate-100 px-3 py-1.5 rounded-lg flex items-center space-x-2">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-uitm-purple"></i>
+                    <span>Tahun Semakan: 2026</span>
+                </div>
+                <div class="h-8 w-[1px] bg-slate-200"></div>
+                <span class="text-xs font-bold text-uitm-purple bg-uitm-purple/10 px-3 py-1.5 rounded-lg border border-uitm-purple/10">ILD Enstek</span>
+            </div>
+        </header>
+
+        <!-- KANDUNGAN UTAMA (TAB SYSTEM) -->
+        <div class="p-6 md:p-8 space-y-6 flex-grow">
+            
+            <!-- ==================== TAB 0: EXECUTIVE OVERVIEW ==================== -->
+            <section id="tab-overview" class="tab-content space-y-6">
+                <!-- Welcome Banner -->
+                <div class="bg-gradient-to-r from-uitm-navy to-uitm-purple p-6 rounded-2xl text-white shadow-xl relative overflow-hidden">
+                    <div class="absolute right-0 top-0 opacity-10 pointer-events-none transform translate-x-12 -translate-y-12">
+                        <div class="w-96 h-96 rounded-full border-[30px] border-white"></div>
+                    </div>
+                    <div class="relative z-10 space-y-2">
+                        <h2 class="text-2xl font-black tracking-tight">Kecerdasan Bakat & Pembangunan Berpusat ILD UiTM</h2>
+                        <p class="text-xs text-slate-200 max-w-4xl">Platform pengurusan data terpadu yang membolehkan pihak pengurusan tertinggi menganalisis status pematuhan kompetensi, struktur perbelanjaan, pemetaan bakat secara saintifik, serta mitigasi risiko kepemimpinan utama universiti.</p>
+                    </div>
+                </div>
+
+                <!-- 12 KPI Scorecard Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Modul Kursus Dijalankan</p>
+                        <h3 class="text-2xl font-black text-uitm-navy mt-1">142 <span class="text-xs font-normal text-slate-400">Modul</span></h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Jumlah Peserta Terlibat</p>
+                        <h3 class="text-2xl font-black text-uitm-navy mt-1">8,420 <span class="text-xs font-normal text-slate-400">Warga</span></h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Jam Kredit Latihan</p>
+                        <h3 class="text-2xl font-black text-uitm-navy mt-1">48,250 <span class="text-xs font-normal text-slate-400">Jam</span></h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kadar Pulangan Pelaburan (ROI)</p>
+                        <h3 class="text-2xl font-black text-uitm-accentEmerald mt-1">+124%</h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kakitangan Gred Utama Dilatih</p>
+                        <h3 class="text-2xl font-black text-uitm-navy mt-1">5,120 <span class="text-xs font-normal text-slate-400">Staf</span></h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kadar Liputan Latihan (TCR)</p>
+                        <h3 class="text-2xl font-black text-uitm-purple mt-1">74.2%</h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Penilaian Kepuasan Program</p>
+                        <h3 class="text-2xl font-black text-uitm-gold mt-1">4.8 <span class="text-xs font-normal text-slate-400">/ 5.0</span></h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Skor Keberkesanan Latihan</p>
+                        <h3 class="text-2xl font-black text-indigo-600 mt-1">86.4%</h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Bakat Berkelayakan Ikhtisas</p>
+                        <h3 class="text-2xl font-black text-slate-700 mt-1">320 <span class="text-xs font-normal text-slate-400">Pakar</span></h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Profil Bakat Dikenal Pasti</p>
+                        <h3 class="text-2xl font-black text-uitm-navy mt-1">45 <span class="text-xs font-normal text-slate-400">Profil</span></h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Calon Suksesi Sedia Sekarang</p>
+                        <h3 class="text-2xl font-black text-uitm-accentEmerald mt-1">12 <span class="text-xs font-normal text-slate-400">Calon</span></h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-rose-200 bg-rose-50 text-uitm-accentRed">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-rose-500">Zon Risiko Suksesi Kritikal</p>
+                        <h3 class="text-2xl font-black mt-1">3 <span class="text-xs font-normal text-rose-400">Posisi</span></h3>
+                    </div>
+                </div>
+
+                <!-- Wawasan Pengurusan (Executive Insights) -->
+                <div class="bg-uitm-goldLight border border-amber-200 p-5 rounded-xl text-xs text-slate-700 flex items-start space-x-3">
+                    <i data-lucide="lightbulb" class="w-5 h-5 text-uitm-gold shrink-0 mt-0.5"></i>
+                    <div>
+                        <span class="font-extrabold text-amber-950 block mb-1 uppercase tracking-wider">Wawasan Pengurusan Atasan (Executive Insights)</span>
+                        <p>Analisis merentas semua modul mendapati walaupun kadar penyertaan digital dan kecekapan latihan amat memuaskan, **tiga posisi utama kepemimpinan di cawangan wilayah** berisiko mengalami kelompongan kritikal disebabkan tarikh persaraan wajib dalam tempoh 12 bulan ini tanpa sandaran calon sedia ada. Tindakan segera: Pengaktifan pelan penggantian hibrid menggunakan wajaran merit Auto-Scoring M4.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 1: OPERASI & KEWANGAN ==================== -->
+            <section id="tab-m1" class="tab-content hidden space-y-6">
+                <!-- Scorecard M1 Kewangan -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Peruntukan Dana Operasi</p>
+                        <h3 class="text-xl font-bold text-uitm-navy mt-1">RM 2,400,000</h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Pendapatan Program Luar</p>
+                        <h3 class="text-xl font-bold text-uitm-accentEmerald mt-1">RM 1,800,000</h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Jumlah Perbelanjaan Latihan</p>
+                        <h3 class="text-xl font-bold text-uitm-purple mt-1">RM 4,230,000</h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Peratus Penjimatan Kos</p>
+                        <span class="inline-block px-2 py-1 mt-1 bg-emerald-100 text-emerald-800 font-extrabold text-[9px] rounded uppercase">Surplus 14%</span>
+                    </div>
+                </div>
+
+                <!-- Graf & Analisis Operasi -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100 lg:col-span-2">
+                        <h4 class="text-xs font-black text-uitm-navy uppercase tracking-wider mb-4">Graf Kos Operasi lwn Pendapatan Kasar Program (RM)</h4>
+                        <div class="h-64 relative"><canvas id="chartM1CostRevenue"></canvas></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <h4 class="text-xs font-black text-uitm-navy uppercase tracking-wider mb-4">Kategori Pembiayaan & Tajaan</h4>
+                        <div class="h-64 relative flex items-center justify-center"><canvas id="chartM1Funding"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- Perbandingan Keberkesanan & Keuntungan Kursus -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <h4 class="text-xs font-bold text-emerald-700 uppercase mb-3 tracking-wider">Top 3 Program Pulangan Tertinggi & Kecekapan Kos</h4>
+                        <div class="text-xs divide-y divide-slate-100">
+                            <div class="py-2.5 flex justify-between"><span>Sijil Pengurusan Eksekutif Kepemimpinan Tinggi</span><span class="font-extrabold text-emerald-600">+185% ROI</span></div>
+                            <div class="py-2.5 flex justify-between"><span>Kem Pemikiran Strategik (Anjuran Korporat Luar)</span><span class="font-extrabold text-emerald-600">+140% ROI</span></div>
+                            <div class="py-2.5 flex justify-between"><span>Kursus Sijil Professional Cloud Computing AWS</span><span class="font-extrabold text-emerald-600">+124% ROI</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-rose-100 bg-rose-50/20">
+                        <h4 class="text-xs font-bold text-rose-700 uppercase mb-3 tracking-wider">Program Kos Tinggi / Impak Sektoral Rendah (Syor Kajian Semula)</h4>
+                        <div class="text-xs divide-y divide-slate-100">
+                            <div class="py-2.5 flex justify-between"><span>Kursus Asas Pentadbiran Bersemuka (Luar Enstek)</span><span class="font-bold text-uitm-accentRed">-12% ROI</span></div>
+                            <div class="py-2.5 flex justify-between"><span>Seminar Teori Pengurusan Tradisional</span><span class="font-bold text-uitm-accentRed">Penyertaan < 20%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: LIPUTAN LATIHAN ==================== -->
+            <section id="tab-m2" class="tab-content hidden space-y-6">
+                <!-- Formula Liputan Pembangunan Staf -->
+                <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h4 class="text-xs font-black text-uitm-navy uppercase tracking-wider">Kadar Liputan Latihan Kakitangan (Training Coverage Rate)</h4>
+                        <p class="text-xs text-slate-500 mt-1">Mengukur keseimbangan pendedahan latihan berimpak tinggi mengikut kumpulan perkhidmatan.</p>
+                    </div>
+                    <div class="bg-uitm-purple/5 border border-uitm-purple/20 p-3 rounded-lg text-xs font-mono">
+                        <span class="font-bold text-uitm-purple block font-sans not-mono text-[10px] uppercase mb-0.5">Formula Audit MyMOHES:</span>
+                        Kadar Liputan (TCR) = (Bilangan Staf Terlatih / Jumlah Kakitangan Induk) × 100%
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <div class="bg-white p-4 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Program Sedang Berjalan</p>
+                        <p class="text-xl font-black text-uitm-purple mt-1">18 Modul</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Program Selesai Tahun Ini</p>
+                        <p class="text-xl font-black text-uitm-accentEmerald mt-1">94 Modul</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl card-shadow border border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kadar Kehadiran Purata</p>
+                        <p class="text-xl font-black text-uitm-gold mt-1">96.5%</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100 lg:col-span-2">
+                        <h4 class="text-xs font-black text-uitm-navy uppercase tracking-wider mb-4">Liputan Latihan Mengikut Gred & Kategori Perkhidmatan</h4>
+                        <div class="h-64 relative"><canvas id="chartM2Coverage"></canvas></div>
+                    </div>
+                    <!-- Kursus Popular & Jam Kredit -->
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs font-black text-uitm-navy uppercase tracking-wider mb-3">Kursus Latihan Paling Popular</h4>
+                            <div class="space-y-3 text-xs">
+                                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                                    <span>1. Kepemimpinan Berwawasan Tinggi (VK7)</span>
+                                    <span class="font-bold text-uitm-purple bg-purple-50 px-2 py-0.5 rounded">890 Staf</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                                    <span>2. Kecerdasan Buatan (AI) Pengajaran</span>
+                                    <span class="font-bold text-uitm-purple bg-purple-50 px-2 py-0.5 rounded">1,240 Staf</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>3. Pengurusan Integriti Sektor Awam</span>
+                                    <span class="font-bold text-uitm-purple bg-purple-50 px-2 py-0.5 rounded">650 Staf</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg text-[10px] text-slate-500 mt-4">
+                            *Sasaran pengumpulan jam kredit minimum setahun: <strong>42 Jam Latihan / Kakitangan</strong>.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: TALENT ROADMAP ==================== -->
+            <section id="tab-m3" class="tab-content hidden space-y-6">
+                <!-- Kad Profil Bakat Interaktif -->
+                <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h4 class="text-xs font-black text-uitm-navy uppercase tracking-wider">Pemetaan Kepakaran & Peta Jalan Bakat Individu</h4>
+                        <p class="text-xs text-slate-500 mt-1">Sila pilih profil di bawah untuk menukar paparan kad kepakaran dan matriks kompetensi teras secara masa-nyata.</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="updateIndividualTalent('stafA')" class="px-3 py-1.5 bg-uitm-purple text-white text-xs font-bold rounded-lg shadow-sm">Prof. Dr. Ahmad Faisal</button>
+                        <button onclick="updateIndividualTalent('stafB')" class="px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-200">Dr. Siti Aminah</button>
+                        <button onclick="updateIndividualTalent('stafC')" class="px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-200">Cik Nurul Syahida</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Kad Kepakaran Individu (Dinamik) -->
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100 space-y-4">
+                        <div class="flex items-center space-x-3 pb-4 border-b border-slate-100">
+                            <div id="m3Avatar" class="h-12 w-12 rounded-xl bg-uitm-navy text-uitm-gold font-bold text-lg flex items-center justify-center">AF</div>
+                            <div>
+                                <h5 id="m3Name" class="text-sm font-bold text-uitm-navy">Prof. Dr. Ahmad Faisal Bin Mohd Noor</h5>
+                                <p id="m3IDGred" class="text-xs text-slate-500">ID: STF-10001 | Gred VK7</p>
+                            </div>
+                        </div>
+                        <div class="text-xs space-y-3 text-slate-600">
+                            <div><span class="font-bold block text-slate-800">Bidang Kepakaran Utama:</span> <span id="m3Expertise">Kecerdasan Buatan (AI) & Sistem Pintar</span></div>
+                            <div><span class="font-bold block text-slate-800">Kelayakan Profesional:</span> <span id="m3Prof">Ts. (Lembaga Teknologis Malaysia), Ahli IEEE</span></div>
+                            <div><span class="font-bold block text-slate-800">Rekod Penerbitan / Penyelidikan:</span> <span id="m3Res">45 Artikel Jurnal, 6 Geran Kebangsaan (KPT)</span></div>
+                            <div><span class="font-bold block text-slate-800">Pengalaman Kepemimpinan Administrasi:</span> <span id="m3Leader">Dekan Fakulti Sains Komputer & Matematik (FSKM)</span></div>
+                            <div><span class="font-bold block text-slate-800">Laluan Pembangunan Karier:</span> <span id="m3Track" class="inline-block px-2.5 py-0.5 bg-purple-100 text-purple-800 font-extrabold rounded mt-1 uppercase text-[10px]">Trek Kepimpinan Penyelidikan</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Carta Radar Kompetensi Teras -->
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <h4 class="text-xs font-bold text-uitm-navy uppercase mb-3 tracking-wider">Matriks Teras Kompetensi Individu</h4>
+                        <div class="h-56 relative flex items-center justify-center"><canvas id="chartM3Radar"></canvas></div>
+                    </div>
+
+                    <!-- Segmen Kepakaran Korporat (Aggregate Pool) -->
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-uitm-navy uppercase mb-3 tracking-wider">Segmen Pengagihan Kolam Bakat</h4>
+                            <div class="space-y-2 text-xs">
+                                <div class="p-2 bg-emerald-50 text-emerald-900 border border-emerald-100 rounded-lg flex justify-between">
+                                    <span>Trek Kepemimpinan Utama (VK)</span><span class="font-bold">6 Calon</span>
+                                </div>
+                                <div class="p-2 bg-blue-50 text-blue-900 border border-blue-100 rounded-lg flex justify-between">
+                                    <span>Trek Kepemimpinan Pentadbiran (N)</span><span class="font-bold">14 Calon</span>
+                                </div>
+                                <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex justify-between">
+                                    <span>Trek Ikhtisas / Sijil Professional</span><span class="font-bold">28 Calon</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-400 italic pt-4">*Profil ini dikemas kini secara automatik berdasarkan pangkalan data induk MyMOHES.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 4: SUCCESSION PLANNING ==================== -->
+            <section id="tab-m4" class="tab-content hidden space-y-6">
+                <!-- Algoritma Pemarkahan Bertulis & Wajaran KPT -->
+                <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                    <h4 class="text-xs font-black text-uitm-navy uppercase tracking-wider mb-2">Sistem Pemarkahan Saintifik & Algoritma Kesediaan (Readiness Score)</h4>
+                    <p class="text-xs text-slate-500 mb-4">Pengiraan merit bagi calon penggantian jawatan utama UiTM dikira secara telus berdasarkan parameter pembobotan berikut:</p>
+                    <div class="grid grid-cols-2 md:grid-cols-6 gap-2 text-center text-[10px] font-bold uppercase">
+                        <div class="p-3 bg-purple-50 text-uitm-purple border border-purple-150 rounded-lg">CBI (Pemerhatian): 40%</div>
+                        <div class="p-3 bg-blue-50 text-blue-900 border border-blue-150 rounded-lg">LNPT (3 Tahun): 20%</div>
+                        <div class="p-3 bg-amber-50 text-amber-900 border border-amber-150 rounded-lg">Skor Kepimpinan: 15%</div>
+                        <div class="p-3 bg-indigo-50 text-indigo-900 border border-indigo-150 rounded-lg">Sijil Ikhtisas: 10%</div>
+                        <div class="p-3 bg-teal-50 text-teal-900 border border-teal-150 rounded-lg">Sumbangan: 10%</div>
+                        <div class="p-3 bg-emerald-50 text-emerald-900 border border-emerald-150 rounded-lg">APC / Anugerah: 5%</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <!-- 9-Box Matrix Komponen Visual -->
+                    <div class="xl:col-span-2 bg-white p-5 rounded-xl card-shadow border border-slate-100">
+                        <h4 class="text-xs font-black text-uitm-navy uppercase tracking-wider mb-4">Matriks Sembilan Kotak (9-Box Matrix) Prestasi lwn Potensi</h4>
+                        <div class="grid grid-cols-4 gap-2">
+                            <!-- Label Y (Potential) -->
+                            <div class="col-span-1 flex flex-col justify-around text-right pr-2 font-bold text-[9px] text-slate-400 uppercase border-r border-slate-200">
+                                <div>Tinggi (3)</div>
+                                <div>Sederhana (2)</div>
+                                <div>Rendah (1)</div>
+                            </div>
+                            <!-- Kotak 3x3 -->
+                            <div class="col-span-3 grid grid-cols-3 gap-2">
+                                <div class="nine-box-cell bg-emerald-500/10 border-2 border-emerald-400 rounded-lg p-2.5 h-20 flex flex-col justify-between cursor-pointer">
+                                    <span class="text-[8px] font-extrabold text-emerald-800 uppercase">Bintang (Star)</span>
+                                    <span class="text-xs font-black text-emerald-700">3 Calon</span>
+                                </div>
+                                <div class="nine-box-cell bg-blue-500/10 border-2 border-blue-300 rounded-lg p-2.5 h-20 flex flex-col justify-between cursor-pointer">
+                                    <span class="text-[8px] font-extrabold text-blue-800 uppercase">Potensi Tinggi</span>
+                                    <span class="text-xs font-black text-blue-700">2 Calon</span>
+                                </div>
+                                <div class="nine-box-cell bg-amber-500/10 border-2 border-amber-300 rounded-lg p-2.5 h-20 flex flex-col justify-between cursor-pointer">
+                                    <span class="text-[8px] font-extrabold text-amber-800 uppercase">Enigma</span>
+                                    <span class="text-xs font-black text-amber-700">1 Calon</span>
+                                </div>
+
+                                <div class="nine-box-cell bg-blue-500/10 border-2 border-blue-300 rounded-lg p-2.5 h-20 flex flex-col justify-between cursor-pointer">
+                                    <span class="text-[8px] font-extrabold text-blue-800 uppercase">Prestasi Tinggi</span>
+                                    <span class="text-xs font-black text-blue-700">4 Calon</span>
+                                </div>
+                                <div class="nine-box-cell bg-slate-100 border-2 border-slate-300 rounded-lg p-2.5 h-20 flex flex-col justify-between cursor-pointer">
+                                    <span class="text-[8px] font-extrabold text-slate-700 uppercase">Pemain Utama</span>
+                                    <span class="text-xs font-black text-slate-600">12 Calon</span>
+                                </div>
+                                <div class="nine-box-cell bg-amber-500/10 border-2 border-amber-300 rounded-lg p-2.5 h-20 flex flex-col justify-between cursor-pointer">
+                                    <span class="text-[8px] font-extrabold text-amber-800 uppercase">Dilema</span>
+                                    <span class="text-xs font-black text-amber-700">2 Calon</span>
+                                </div>
+
+                                <div class="nine-box-cell bg-amber-500/10 border-2 border-amber-300 rounded-lg p-2.5 h-20 flex flex-col justify-between cursor-pointer">
+                                    <span class="text-[8px] font-extrabold text-amber-800 uppercase">Solid Profesional</span>
+                                    <span class="text-xs font-black text-amber-700">2 Calon</span>
+                                </div>
+                                <div class="nine-box-cell bg-slate-100 border-2 border-slate-300 rounded-lg p-2.5 h-20 flex flex-col justify-between cursor-pointer">
+                                    <span class="text-[8px] font-extrabold text-slate-700 uppercase">Efektif</span>
+                                    <span class="text-xs font-black text-slate-600">8 Calon</span>
+                                </div>
+                                <div class="nine-box-cell bg-rose-500/10 border-2 border-rose-300 rounded-lg p-2.5 h-20 flex flex-col justify-between cursor-pointer">
+                                    <span class="text-[8px] font-extrabold text-rose-800 uppercase">Risiko Prestasi</span>
+                                    <span class="text-xs font-black text-uitm-accentRed">1 Calon</span>
+                                </div>
+                            </div>
+                            <!-- Label X (Performance) -->
+                            <div></div>
+                            <div class="col-span-3 grid grid-cols-3 gap-2 text-center text-[9px] font-bold text-slate-400 uppercase pt-2 border-t border-slate-200">
+                                <div>Rendah (1)</div>
+                                <div>Sederhana (2)</div>
+                                <div>Tinggi (3)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Jawatan Kritikal Universiti -->
+                    <div class="bg-white p-5 rounded-xl card-shadow border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-uitm-navy uppercase mb-3">Saluran Kedudukan Strategik Sasaran</h4>
+                            <div class="space-y-2 text-xs">
+                                <div class="p-3 bg-uitm-navy text-white rounded-lg flex justify-between">
+                                    <span>TNC (Penyelidikan & Inovasi)</span>
+                                    <span class="text-uitm-gold font-bold">3 Calon Dinilai</span>
+                                </div>
+                                <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg flex justify-between">
+                                    <span>Dekan Kluster Sains Komputer</span>
+                                    <span class="text-emerald-600 font-bold">2 Sedia Segera</span>
+                                </div>
+                                <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg flex justify-between">
+                                    <span>Rektor Kampus Wilayah</span>
+                                    <span class="text-red-500 font-bold">Pensiun (12 Bulan)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-red-50 border border-red-100 text-[11px] text-red-800 rounded-lg mt-4">
+                            ⚠️ <strong>Amaran Kepengurusan:</strong> Jawatan Rektor Kampus Wilayah belum mempunyai pengganti bertaraf "Sedia Segera".
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jadual Ranking Calon Terperinci -->
+                <div class="bg-white rounded-xl card-shadow border border-slate-100 overflow-hidden">
+                    <div class="p-4 bg-slate-50 border-b border-slate-200">
+                        <h4 class="text-xs font-bold text-uitm-navy uppercase">Jadual Kedudukan Pemeringkatan Calon Berdasarkan Skor Akhir</h4>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-[10px] font-bold text-slate-400 uppercase">
+                                    <th class="p-3 pl-5">Nama Calon</th>
+                                    <th class="p-3">Fakulti / Jabatan</th>
+                                    <th class="p-3 text-center">Purata LNPT</th>
+                                    <th class="p-3 text-center">Skor CBI</th>
+                                    <th class="p-3 text-center">Skor Akhir Wajaran</th>
+                                    <th class="p-3">Status Ketersediaan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-3 pl-5 font-bold text-uitm-navy">Prof. Dr. Ahmad Faisal Bin Mohd Noor</td>
+                                    <td class="p-3">Sains Komputer (FSKM)</td>
+                                    <td class="p-3 text-center font-semibold">95.2%</td>
+                                    <td class="p-3 text-center font-semibold">91.0%</td>
+                                    <td class="p-3 text-center font-black bg-purple-50 text-uitm-purple text-sm">94.5%</td>
+                                    <td class="p-3"><span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 font-bold rounded-full text-[10px]">Sedia Sekarang (< 6 Bulan)</span></td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-3 pl-5 font-bold text-uitm-navy">Dr. Siti Aminah Binti Yusuf</td>
+                                    <td class="p-3">Pengurusan Perniagaan (FPP)</td>
+                                    <td class="p-3 text-center font-semibold">92.0%</td>
+                                    <td class="p-3 text-center font-semibold">82.5%</td>
+                                    <td class="p-3 text-center font-black bg-purple-50 text-uitm-purple text-sm">83.2%</td>
+                                    <td class="p-3"><span class="px-2.5 py-1 bg-blue-100 text-blue-800 font-bold rounded-full text-[10px]">Sedia Jangka Pendek (6-12 Bulan)</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-5 font-bold text-uitm-navy">En. Kamarul Md Zin</td>
+                                    <td class="p-3">Bahagian Pentadbiran Pusat</td>
+                                    <td class="p-3 text-center font-semibold">84.5%</td>
+                                    <td class="p-3 text-center font-semibold">66.0%</td>
+                                    <td class="p-3 text-center font-black bg-purple-50 text-uitm-purple text-sm">71.0%</td>
+                                    <td class="p-3"><span class="px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded-full text-[10px]">Pembangunan Diperlukan</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 5: RISK & CRITERIA ==================== -->
+            <section id="tab-m5" class="tab-content hidden space-y-6">
+                <!-- 13 Kriteria Kepimpinan Akademik -->
+                <div class="bg-white p-6 rounded-xl card-shadow border border-slate-100 space-y-4">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h4 class="text-sm font-black text-uitm-navy uppercase tracking-wider">13 Kriteria Utama Penilaian Bakat Atasan (Berdasarkan Kajian Akademik)</h4>
+                        <p class="text-xs text-slate-500 mt-1">Mengadopsi rujukan penulisan terkemuka bagi menaik taraf cara appraisal eksekutif UiTM:</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                        {CRITERIA_LEADERSHIP}
+                    </div>
+                </div>
+
+                <!-- Penjejak Risiko Sedia Ada -->
+                <div class="bg-white rounded-xl card-shadow border border-slate-100 overflow-hidden">
+                    <div class="p-4 bg-slate-50 border-b border-slate-200">
+                        <h4 class="text-xs font-bold text-uitm-navy uppercase">Penjejak Risiko, Jurang Kepimpinan, dan Pelan Tindakan Strategik</h4>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-[10px] font-bold text-slate-400 uppercase">
+                                    <th class="p-3 pl-5">ID Risiko</th>
+                                    <th class="p-3">Kawasan & Jabatan</th>
+                                    <th class="p-3">Huraian Jurang Kepimpinan</th>
+                                    <th class="p-3 text-center">Tahap Keterukan</th>
+                                    <th class="p-3 text-center">Skor Risiko</th>
+                                    <th class="p-3">Tindakan Mitigasi yang Disyorkan</th>
+                                    <th class="p-3">Status Tindakan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-100 bg-red-50/40">
+                                    <td class="p-3 pl-5 font-bold text-uitm-accentRed">RSK-01</td>
+                                    <td class="p-3 font-semibold">Kampus Cawangan Terpilih</td>
+                                    <td class="p-3">Kelompongan kepimpinan utama; tiada pengganti kompeten bagi jawatan Rektor Kanan.</td>
+                                    <td class="p-3 text-center text-red-600 font-bold">Kritikal</td>
+                                    <td class="p-3 text-center"><span class="bg-red-600 text-white font-bold px-2 py-0.5 rounded text-[10px]">25 / 25</span></td>
+                                    <td class="p-3 font-medium">Laksanakan program pemancaran bakat pantas (*fast-track*) di bawah modul ILD Enstek.</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 font-bold rounded text-[10px]">Menunggu Kelulusan</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-5 font-bold text-slate-700">RSK-02</td>
+                                    <td class="p-3 font-semibold">Gugusan Sains Sosial</td>
+                                    <td class="p-3">Kadar penglibatan latihan mandatori bagi kumpulan sokongan di bawah sasaran 70%.</td>
+                                    <td class="p-3 text-center text-amber-600 font-bold">Sederhana</td>
+                                    <td class="p-3 text-center"><span class="bg-amber-500 text-white font-bold px-2 py-0.5 rounded text-[10px]">12 / 25</span></td>
+                                    <td class="p-3 font-medium">Integrasikan kehadiran latihan sebagai syarat kelayakan kemajuan gred perkhidmatan.</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 font-bold rounded text-[10px]">Sedang Berjalan</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ========================================================= -->
+        {/* SEKSYEN "CC" / CO-SIGNATURE PROFESSIONAL (CRITICAL)       */}
+        <!-- ========================================================= -->
+        <footer class="bg-gradient-to-b from-slate-900 to-black text-slate-300 border-t-4 border-amber-500 pt-10 pb-6 shrink-0 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-b border-slate-800 pb-8">
+                    
+                    <!-- Ruang Logo UiTM Sebelah Kiri -->
+                    <div class="md:col-span-3 flex flex-col items-center md:items-start gap-3">
+                        <div class="h-20 w-24 bg-white rounded-xl flex items-center justify-center p-2 border-2 border-amber-400 shadow-lg">
+                            <img id="footer-logo" src="logo uitm.png" alt="UiTM" class="w-full h-full object-contain" onerror="handleLogoError('footer-logo', 'footer-logo-fallback')">
+                            <svg id="footer-logo-fallback" viewBox="0 0 100 100" class="w-full h-full text-purple-950 hidden">
+                                <path d="M50 15 L85 45 L85 85 L15 85 L15 45 Z" fill="#4c1d95" />
+                                <path d="M50 20 L78 45 L78 78 L22 78 L22 45 Z" fill="#eab308" />
+                                <text x="50" y="62" textAnchor="middle" fill="#ffffff" fontWeight="bold" fontSize="18">UiTM</text>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-black tracking-widest text-amber-400 uppercase text-center md:text-left">
+                            Universiti Teknologi MARA
+                        </span>
+                    </div>
+
+                    <!-- Rekod Penerima Salinan & Pembangun Portal (CC) -->
+                    <div class="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <!-- Kad 1: Pembangun / Pelatih -->
+                        <div class="bg-slate-850/40 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition">
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-amber-400 tracking-wider block mb-1">
+                                    💻 Dipertingkatkan &amp; Disediakan Oleh:
+                                </span>
+                                <h4 class="font-extrabold text-base text-white">
+                                    Nur Salinda Binti Saparedi
+                                </h4>
+                                <p class="text-xs text-indigo-300 mt-1 font-semibold">
+                                    Pelatih Industri
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-800/60 text-[10px] text-slate-400">
+                                <p class="font-medium text-slate-300">Unit Kebolehpasaran Graduan,</p>
+                                <p class="font-medium text-amber-300">INC, +ICAN UiTM</p>
+                            </div>
+                        </div>
+
+                        <!-- Kad 2: Supervisor / Ketua -->
+                        <div class="bg-slate-850/40 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition">
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-amber-400 tracking-wider block mb-1">
+                                    ⚖️ Di bawah Penyeliaan &amp; Semakan:
+                                </span>
+                                <h4 className="font-extrabold text-base text-white">
+                                    Dr. Bibi Intan Suraya Murat
+                                </h4>
+                                <p class="text-xs text-indigo-300 mt-1 font-semibold">
+                                    Supervisor dan Ketua Unit Kebolehpasaran Graduan
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-800/60 text-[10px] text-slate-400">
+                                <p class="font-medium text-slate-300">Unit Kebolehpasaran Graduan,</p>
+                                <p class="font-medium text-amber-300">INC, +ICAN UiTM</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Pengisytiharan Hak Cipta -->
+                <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-[10px] text-slate-500 gap-4">
+                    <p class="text-center sm:text-left">
+                        &copy; 2026 Institut Latihan &amp; Pembangunan (ILD) UiTM. Hak Cipta Terpelihara.
+                    </p>
+                    <div class="flex gap-4">
+                        <span class="hover:text-white transition-colors duration-150 cursor-pointer">Terma Perkhidmatan</span>
+                        <span>&bull;</span>
+                        <span class="hover:text-white transition-colors duration-150 cursor-pointer">Polisi Privasi</span>
+                    </div>
+                </div>
+
+            </div>
+        </footer>
+    </main>
+
+    <!-- JS UTAMA: TAB & CHART MANAGEMENT -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebarNav = document.getElementById('sidebarNav');
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebarNav.classList.toggle('hidden');
+        });
+
+        // Tab Switching Engine
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            const tabNames = {
+                'tab-overview': 'Gambaran Keseluruhan Eksekutif',
+                'tab-m1': 'M1: Operasi & Prestasi Kewangan ILD',
+                'tab-m2': 'M2: Liputan Latihan & Pembangunan Kakitangan',
+                'tab-m3': 'M3: Peta Jalan Bakat & Kepakaran',
+                'tab-m4': 'M4: Perancangan Penggantian & Kesediaan Kepimpinan',
+                'tab-m5': 'Kriteria Kajian & Risiko'
+            };
+            document.getElementById('currentBreadcrumb').innerText = tabNames[tabId];
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-medium transition text-slate-300 hover:bg-slate-800 hover:text-white";
+            });
+            document.getElementById(`btn-${tabId}`).className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-semibold transition bg-uitm-purple text-white border-l-4 border-uitm-gold shadow-md";
+
+            if (window.innerWidth < 768) {
+                sidebarNav.classList.add('hidden');
+            }
+        }
+
+        // Logo Fallback Handler
+        function handleLogoError(imgId, fallbackId) {
+            const img = document.getElementById(imgId);
+            const fallback = document.getElementById(fallbackId);
+            if (img && fallback) {
+                img.style.display = 'none';
+                fallback.classList.remove('hidden');
+            }
+        }
+
+        // ==========================================
+        // CARTA VISUALISASI DATA (CHART.JS)
+        // ==========================================
+
+        // Chart M1: Kos vs Pendapatan Program (Suku Tahun)
+        const ctxM1 = document.getElementById('chartM1CostRevenue').getContext('2d');
+        new Chart(ctxM1, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep'],
+                datasets: [
+                    { label: 'Kos Operasi (RM)', data: [210000, 240000, 190000, 290000, 240000, 210000, 260000, 310000, 290000], borderColor: '#4A154B', backgroundColor: 'rgba(74, 21, 75, 0.05)', fill: true, tension: 0.2 },
+                    { label: 'Hasil Program Korporat (RM)', data: [160000, 210000, 230000, 250000, 340000, 300000, 310000, 420000, 390000], borderColor: '#D4AF37', fill: false, tension: 0.2 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // Chart M1: Pecahan Sumber Pembiayaan
+        const ctxFunding = document.getElementById('chartM1Funding').getContext('2d');
+        new Chart(ctxFunding, {
+            type: 'doughnut',
+            data: {
+                labels: ['Geran Kerajaan', 'Yuran Kumpulan Luar', 'Tajaan Industri'],
+                datasets: [{ data: [55, 30, 15], backgroundColor: ['#0F2042', '#D4AF37', '#10B981'] }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 9 } } } } }
+        });
+
+        // Chart M2: Kadar Liputan Pembangunan Kakitangan
+        const ctxM2 = document.getElementById('chartM2Coverage').getContext('2d');
+        new Chart(ctxM2, {
+            type: 'bar',
+            data: {
+                labels: ['Gred Utama / VK', 'Akademik Kanan (52/54)', 'Gred Pengurusan (41/44)', 'Kumpulan Pelaksana'],
+                datasets: [{ label: 'Kadar Liputan Latihan (%)', data: [90, 84, 76, 58], backgroundColor: '#4A154B', borderRadius: 4 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+
+        // Chart M3: Radar Kompetensi Teras
+        const ctxM3 = document.getElementById('chartM3Radar').getContext('2d');
+        let radarChartInstance = new Chart(ctxM3, {
+            type: 'radar',
+            data: {
+                labels: ['Kepemimpinan', 'Integriti', 'Kecerdasan Digital', 'Komunikasi', 'Penyelesaian Masalah', 'Inovasi / R&D'],
+                datasets: [
+                    { label: 'Kompetensi Bakat Semasa', data: [95, 90, 88, 92, 85, 96], backgroundColor: 'rgba(74, 21, 75, 0.2)', borderColor: '#4A154B', borderWidth: 2 },
+                    { label: 'Penanda Aras Standard VK7', data: [80, 80, 80, 80, 80, 80], borderColor: '#EF4444', borderDash: [4, 4], fill: false, pointRadius: 0 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { r: { suggestedMin: 50, suggestedMax: 100 } } }
+        });
+
+        // Database Simulasi M3
+        const individualTalentDb = {
+            stafA: {
+                avatar: "AF",
+                name: "Prof. Dr. Ahmad Faisal Bin Mohd Noor",
+                idGred: "ID: STF-10001 | Gred VK7",
+                expertise: "Kecerdasan Buatan (AI) & Sistem Pintar",
+                prof: "Ts. (Lembaga Teknologis Malaysia), Ahli IEEE",
+                res: "45 Artikel Jurnal, 6 Geran Kebangsaan (KPT)",
+                leader: "Dekan Fakulti Sains Komputer & Matematik (FSKM)",
+                track: "Trek Kepimpinan Penyelidikan",
+                radar: [95, 90, 88, 92, 85, 96]
+            },
+            stafB: {
+                avatar: "SA",
+                name: "Dr. Siti Aminah Binti Yusuf",
+                idGred: "ID: STF-10004 | Gred DS45",
+                expertise: "Sains Data & Statistik Komputasi",
+                prof: "Ahli Persatuan Matematik Malaysia",
+                res: "11 Artikel Jurnal, 3 Geran Universiti",
+                leader: "Ketua Pusat Pengajian FSKM Shah Alam",
+                track: "Trek Kepimpinan Pentadbiran",
+                radar: [82, 88, 91, 80, 85, 87]
+            },
+            stafC: {
+                avatar: "NS",
+                name: "Cik Nurul Syahida",
+                idGred: "ID: STF-10041 | Gred N29",
+                expertise: "Pengurusan Operasi Pentadbiran",
+                prof: "Sijil ITIL v4 Foundation",
+                res: "Tiada Rekod Penyelidikan",
+                leader: "Ketua Projek Kualiti Bahagian AAGBS",
+                track: "Trek Laluan Kepimpinan",
+                radar: [65, 75, 70, 80, 68, 60]
+            }
+        };
+
+        function updateIndividualTalent(key) {
+            const data = individualTalentDb[key];
+            if (!data) return;
+
+            document.getElementById('m3Avatar').innerText = data.avatar;
+            document.getElementById('m3Name').innerText = data.name;
+            document.getElementById('m3IDGred').innerText = data.idGred;
+            document.getElementById('m3Expertise').innerText = data.expertise;
+            document.getElementById('m3Prof').innerText = data.prof;
+            document.getElementById('m3Res').innerText = data.res;
+            document.getElementById('m3Leader').innerText = data.leader;
+            document.getElementById('m3Track').innerText = data.track;
+
+            radarChartInstance.data.datasets[0].data = data.radar;
+            radarChartInstance.update();
+        }
+    </script>
+</body>
+</html>
